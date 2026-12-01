@@ -10,7 +10,7 @@ def solution(repo):
     directory.mkdir(parents=True)
     path = directory / "solution.py"
     path.write_text(
-        "def part1(raw):\n    return raw\n\ndef part2(raw):\n    return len(raw)\n"
+        "def part1(lines):\n    return lines[0]\n\ndef part2(lines):\n    return len(lines)\n"
     )
     personal = repo.input_path(2026, 1)
     personal.parent.mkdir(parents=True)
@@ -19,25 +19,25 @@ def solution(repo):
     return path
 
 
-def test_personal_input_preserves_exact_whitespace(repo, solution):
+def test_personal_input_splits_lines_and_keeps_whitespace(repo, solution):
     results = run(repo, 2026, 1)
-    assert [result.answer for result in results] == ["  personal\r\n\r\n", 14]
+    assert [result.answer for result in results] == ["  personal", 2]
     assert all(result.error is None and result.seconds >= 0 for result in results)
 
 
 def test_sample_selection(repo, solution):
-    assert run(repo, 2026, 1, sample=True)[0].answer == "sample\n"
+    assert run(repo, 2026, 1, sample=True)[0].answer == "sample"
 
 
 def test_custom_input_selection(repo, solution, tmp_path):
     custom = tmp_path / "custom.txt"
     custom.write_text("custom\n")
-    assert run(repo, 2026, 1, input_path=custom)[0].answer == "custom\n"
+    assert run(repo, 2026, 1, input_path=custom)[0].answer == "custom"
 
 
 def test_only_requested_part_executes(repo, solution):
     solution.write_text(
-        'def part1(raw):\n    raise RuntimeError("must not run")\n\ndef part2(raw):\n    return 42\n'
+        'def part1(lines):\n    raise RuntimeError("must not run")\n\ndef part2(lines):\n    return 42\n'
     )
     results = run(repo, 2026, 1, part=2)
     assert len(results) == 1
@@ -47,7 +47,7 @@ def test_only_requested_part_executes(repo, solution):
 
 def test_unimplemented_part_does_not_prevent_other_part(repo, solution):
     solution.write_text(
-        "def part1(raw):\n    raise NotImplementedError\n\ndef part2(raw):\n    return 0\n"
+        "def part1(lines):\n    raise NotImplementedError\n\ndef part2(lines):\n    return 0\n"
     )
     results = run(repo, 2026, 1)
     assert results[0].error == "not implemented"
@@ -63,13 +63,13 @@ def test_unimplemented_part_does_not_prevent_other_part(repo, solution):
     ],
 )
 def test_failed_parts_are_distinct_from_unimplemented(repo, solution, body, message):
-    solution.write_text(f"def part1(raw):\n    {body}\n")
+    solution.write_text(f"def part1(lines):\n    {body}\n")
     assert message in run(repo, 2026, 1, part=1)[0].error
 
 
 def test_missing_function(repo, solution):
     solution.write_text("# no functions\n")
-    assert "must define part1(raw)" in run(repo, 2026, 1, part=1)[0].error
+    assert "must define part1(lines)" in run(repo, 2026, 1, part=1)[0].error
 
 
 def test_missing_solution(repo, solution):

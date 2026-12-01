@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from advent.runner import load_solution
+from advent.runner import load_solution, read_lines
 
 DAY = Path(__file__).parent
 # Replace None with the expected sample answer to enable each test.
@@ -14,8 +14,6 @@ EXPECTED_PART2: int | str | None = None
 def test_sample(part, expected):
     if expected is None:
         pytest.skip("Set the expected sample answer first")
-    with (DAY / "sample.txt").open(encoding="utf-8", newline="") as handle:
-        raw = handle.read()
-    assert raw.strip(), "Paste the example input into sample.txt"
+    lines = read_lines(DAY / "sample.txt")
     solution = load_solution(DAY / "solution.py")
-    assert getattr(solution, f"part{part}")(raw) == expected
+    assert getattr(solution, f"part{part}")(lines) == expected

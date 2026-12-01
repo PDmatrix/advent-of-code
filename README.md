@@ -157,7 +157,7 @@ C# and Python files can share a day directory. Existing C# files do not affect t
 ### Run and test
 
 1. Copy the sample input into the day's `sample.txt`.
-2. Write `part1(raw)` and `part2(raw)` in `solution.py`. Each function receives input text and returns an `int` or `str`.
+2. Write `part1(lines)` and `part2(lines)` in `solution.py`. Each function receives the input as a list of lines without line endings and returns an `int` or `str`.
 3. Run the solution:
 
 ```bash

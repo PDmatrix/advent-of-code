@@ -40,7 +40,7 @@ def test_next_prepares_python_in_existing_csharp_day(repo, monkeypatch, capsys):
 
 def test_run_from_nested_directory_without_session(repo, prepared, monkeypatch, capsys):
     (prepared / "solution.py").write_text(
-        "def part1(raw):\n    return 0\n\ndef part2(raw):\n    return 'done'\n"
+        "def part1(lines):\n    return 0\n\ndef part2(lines):\n    return 'done'\n"
     )
     monkeypatch.chdir(prepared)
     assert main(["run", "--year", "2026", "--day", "1"]) == 0
@@ -51,7 +51,7 @@ def test_run_from_nested_directory_without_session(repo, prepared, monkeypatch, 
 
 
 def test_custom_input_is_relative_to_cwd(repo, prepared, monkeypatch, capsys):
-    (prepared / "solution.py").write_text("def part1(raw):\n    return raw\n")
+    (prepared / "solution.py").write_text("def part1(lines):\n    return lines[0]\n")
     (prepared / "custom.txt").write_text("local custom")
     monkeypatch.chdir(prepared)
     assert (

@@ -41,6 +41,17 @@ def load_solution(path: Path) -> ModuleType:
     return module
 
 
+def read_lines(path: Path) -> list[str]:
+    """Read input lines without line endings; also usable from sample tests."""
+    if not path.is_file():
+        raise AdventError(f"Input not found: {path}.")
+    with path.open(encoding="utf-8", newline="") as handle:
+        raw = handle.read()
+    if not raw.strip():
+        raise AdventError(f"Input is empty: {path}. Populate it before running.")
+    return raw.splitlines()
+
+
 def run(
     repo: Repository,
     year: int,
@@ -61,12 +72,7 @@ def run(
         if input_path is not None
         else (directory / "sample.txt" if sample else repo.input_path(year, day))
     )
-    if not path.is_file():
-        raise AdventError(f"Input not found: {path}.")
-    with path.open(encoding="utf-8", newline="") as handle:
-        raw = handle.read()
-    if not raw.strip():
-        raise AdventError(f"Input is empty: {path}. Populate it before running.")
+    lines = read_lines(path)
     module = load_solution(directory / "solution.py")
     results = []
     for number in (part,) if part is not None else (1, 2):
@@ -76,8 +82,8 @@ def run(
         error = None
         try:
             if not callable(function):
-                raise TypeError(f"solution.py must define part{number}(raw)")
-            answer = function(raw)
+                raise TypeError(f"solution.py must define part{number}(lines)")
+            answer = function(lines)
             if type(answer) not in (int, str):
                 raise TypeError("a part must return int or str")
         except NotImplementedError:
