@@ -6,20 +6,36 @@
 
 <p align="center">
   <img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
 <!-- progress-badge:start -->
-  <img alt="Progress: 262 of 262 days" src="https://img.shields.io/badge/days%20solved-262%20%2F%20262-brightgreen">
+  <img alt="Progress: 263 of 274 days" src="https://img.shields.io/badge/days%20solved-263%20%2F%20274-blue">
 <!-- progress-badge:end -->
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
 
 ## Progress
 
-Progress includes C# solutions only.
+Progress counts each day with C# files or `solution.py` once, including prepared Python scaffolds. It does not verify puzzle completion.
 
 <!-- progress:start -->
-**262 of 262 days solved (100.0%)**
+**263 of 274 days solved (96.0%)**
+<!-- progress:end -->
 
-Each block represents one day: `█` solved, `░` not solved. Select a year to browse its solutions.
+<!-- solutions:start -->
+## 2026
+
+**1 / 12 days solved**
+
+| Day | Solution | Timing |
+|:---:|:---------|:-------|
+| [01](solutions/2026/day01) | [Python](solutions/2026/day01/solution.py) | P1: 0.134 ms · P2: 0.110 ms |
+
+Timings are from one local Python run per day with personal input. They exclude file loading and module import. `—` means not measured. Use `./scripts/update-readme.py --timings` to refresh them.
+
+<details>
+<summary><strong>2015–2025 · 262 days solved</strong></summary>
+
+Each block represents one day: `█` solved, `░` not solved.
 
 | Year | Progress | Solved |
 |:----:|:---------|-------:|
@@ -34,12 +50,7 @@ Each block represents one day: `█` solved, `░` not solved. Select a year to 
 | [2017](solutions/2017) | `█████████████████████████` | 25 / 25 ✅ |
 | [2016](solutions/2016) | `█████████████████████████` | 25 / 25 ✅ |
 | [2015](solutions/2015) | `█████████████████████████` | 25 / 25 ✅ |
-<!-- progress:end -->
 
-<details>
-<summary><strong>Browse individual solutions</strong></summary>
-
-<!-- solutions:start -->
 ### 2025
 
 [01](solutions/2025/day01) · [02](solutions/2025/day02) · [03](solutions/2025/day03) · [04](solutions/2025/day04) · [05](solutions/2025/day05) · [06](solutions/2025/day06) · [07](solutions/2025/day07) · [08](solutions/2025/day08) · [09](solutions/2025/day09) · [10](solutions/2025/day10) · [11](solutions/2025/day11) · [12](solutions/2025/day12)
@@ -85,20 +96,29 @@ Each block represents one day: `█` solved, `░` not solved. Select a year to 
 [01](solutions/2015/day01) · [02](solutions/2015/day02) · [03](solutions/2015/day03) · [04](solutions/2015/day04) · [05](solutions/2015/day05) · [06](solutions/2015/day06) · [07](solutions/2015/day07) · [08](solutions/2015/day08) · [09](solutions/2015/day09) · [10](solutions/2015/day10) · [11](solutions/2015/day11) · [12](solutions/2015/day12) · [13](solutions/2015/day13) · [14](solutions/2015/day14) · [15](solutions/2015/day15) · [16](solutions/2015/day16) · [17](solutions/2015/day17) · [18](solutions/2015/day18) · [19](solutions/2015/day19) · [20](solutions/2015/day20) · [21](solutions/2015/day21) · [22](solutions/2015/day22) · [23](solutions/2015/day23) · [24](solutions/2015/day24) · [25](solutions/2015/day25)
 
 **Write-ups:** [01](https://dmatrix.dev/posts/advent-of-code-year-2015-day-1/) · [02](https://dmatrix.dev/posts/advent-of-code-year-2015-day-2/) · [03](https://dmatrix.dev/posts/advent-of-code-year-2015-day-3/) · [04](https://dmatrix.dev/posts/advent-of-code-year-2015-day-4/) · [05](https://dmatrix.dev/posts/advent-of-code-year-2015-day-5/) · [06](https://dmatrix.dev/posts/advent-of-code-year-2015-day-6/) · [07](https://dmatrix.dev/posts/advent-of-code-year-2015-day-7/) · [08](https://dmatrix.dev/posts/advent-of-code-year-2015-day-8/) · [09](https://dmatrix.dev/posts/advent-of-code-year-2015-day-9/) · [10](https://dmatrix.dev/posts/advent-of-code-year-2015-day-10/) · [11](https://dmatrix.dev/posts/advent-of-code-year-2015-day-11/) · [12](https://dmatrix.dev/posts/advent-of-code-year-2015-day-12/) · [13](https://dmatrix.dev/posts/advent-of-code-year-2015-day-13/) · [14](https://dmatrix.dev/posts/advent-of-code-year-2015-day-14/) · [15](https://dmatrix.dev/posts/advent-of-code-year-2015-day-15/) · [16](https://dmatrix.dev/posts/advent-of-code-year-2015-day-16/) · [17](https://dmatrix.dev/posts/advent-of-code-year-2015-day-17/) · [18](https://dmatrix.dev/posts/advent-of-code-year-2015-day-18/) · [19](https://dmatrix.dev/posts/advent-of-code-year-2015-day-19/) · [20](https://dmatrix.dev/posts/advent-of-code-year-2015-day-20/)
-<!-- solutions:end -->
 
 </details>
+<!-- solutions:end -->
 
 <details>
 <summary><strong>Update progress</strong></summary>
 
-Update the tables and links from C# files in `solutions/`:
+Update progress and links from C# and Python files in `solutions/`, preserving recorded timings:
 
 ```bash
 ./scripts/update-readme.py
 ```
 
-Use `--check` to check the README without changes.
+Refresh timings for the latest year's Python solutions with local personal inputs:
+
+```bash
+./scripts/update-readme.py --timings
+```
+
+Missing inputs leave timings unmeasured. A solution failure stops the update without changing the README.
+Timings contain no answers and vary by machine and run. Refresh them after changing a solution; normal updates preserve previous measurements.
+
+Use `--check` to check the README without changes or solution execution. It cannot be combined with `--timings`.
 
 To update and stage the README before each commit, enable the hook:
 

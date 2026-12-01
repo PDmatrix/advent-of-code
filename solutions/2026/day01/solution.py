@@ -1,15 +1,9 @@
 def part1(lines: list[str]) -> int | str:
-    seen = parse(lines)
-
-    sorted_seen = sort_by_value(seen, reverse=True)
-    return calculate(sorted_seen, 3)
+    return calculate(sort_by_value(parse(lines), reverse=True), 3)
 
 
 def part2(lines: list[str]) -> int | str:
-    seen = parse(lines)
-
-    sorted_seen = sort_by_value(seen)
-    return calculate(sorted_seen, 3)
+    return calculate(sort_by_value(parse(lines)), 3)
 
 def calculate(seen: dict, take: int) -> int:
     answer = 1
