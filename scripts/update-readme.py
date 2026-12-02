@@ -158,34 +158,39 @@ def render_solutions(
             f"| [{day:02}](solutions/{latest}/day{day:02}) | "
             f"{solution_links(latest, day)} | {timing} |"
         )
-    lines.extend([
-        "",
-        "Timings are from one local Python run per day with personal input. "
-        "They exclude file loading and module import. `—` means not measured. "
-        "Use `./scripts/update-readme.py --timings` to refresh them.",
-    ])
+    lines.extend(
+        [
+            "",
+            ("Timings are from one local Python run per day with personal input. "
+            "They exclude file loading and module import. `—` means not measured. "
+            "Use `./scripts/update-readme.py --timings` to refresh them."),
+        ]
+    )
 
     previous = sorted((year for year in progress if year != latest), reverse=True)
     if previous:
         solved = sum(len(progress[year]) for year in previous)
         label = (
-            str(previous[0]) if len(previous) == 1
-            else f"{previous[-1]}–{previous[0]}"
+            str(previous[0]) if len(previous) == 1 else f"{previous[-1]}–{previous[0]}"
         )
-        lines.extend([
-            "",
-            "<details>",
-            f"<summary><strong>{label} · {solved} days solved</strong></summary>",
-            "",
-            "Each block represents one day: `█` solved, `░` not solved.",
-            "",
-            "| Year | Progress | Solved |",
-            "|:----:|:---------|-------:|",
-        ])
+        lines.extend(
+            [
+                "",
+                "<details>",
+                f"<summary><strong>{label} · {solved} days solved</strong></summary>",
+                "",
+                "Each block represents one day: `█` solved, `░` not solved.",
+                "",
+                "| Year | Progress | Solved |",
+                "|:----:|:---------|-------:|",
+            ]
+        )
         for year in previous:
             total = day_count(year)
             completed = set(progress[year])
-            bar = "".join("█" if day in completed else "░" for day in range(1, total + 1))
+            bar = "".join(
+                "█" if day in completed else "░" for day in range(1, total + 1)
+            )
             status = " ✅" if len(completed) == total else ""
             lines.append(
                 f"| [{year}](solutions/{year}) | `{bar}` | "
@@ -225,7 +230,9 @@ def generate(document: str, *, refresh_timings: bool = False) -> tuple[str, int,
 
     document = replace_section(document, "progress-badge", render_badge(solved, total))
     document = replace_section(document, "progress", render_progress(progress))
-    document = replace_section(document, "solutions", render_solutions(progress, timings))
+    document = replace_section(
+        document, "solutions", render_solutions(progress, timings)
+    )
     return document, solved, total
 
 

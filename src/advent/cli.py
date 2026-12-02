@@ -69,6 +69,9 @@ def main(argv: list[str] | None = None) -> int:
         for result in results:
             value = result.error if result.error is not None else result.answer
             print(f"Part {result.part}: {value} ({result.seconds * 1000:.3f} ms)")
+            if result.traceback is not None:
+                sys.stdout.flush()
+                print(result.traceback, end="", file=sys.stderr, flush=True)
         return 1 if any(result.error is not None for result in results) else 0
     except (AdventError, OSError, UnicodeError) as exc:
         print(f"advent: {exc}", file=sys.stderr)

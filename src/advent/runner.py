@@ -1,6 +1,7 @@
 """Load and execute standalone solution modules without network access."""
 
 import sys
+import traceback
 from dataclasses import dataclass
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
@@ -17,6 +18,7 @@ class PartResult:
     answer: int | str | None
     seconds: float
     error: str | None = None
+    traceback: str | None = None
 
 
 def load_solution(path: Path) -> ModuleType:
@@ -80,6 +82,7 @@ def run(
         start = perf_counter()
         answer = None
         error = None
+        trace = None
         try:
             if not callable(function):
                 raise TypeError(f"solution.py must define part{number}(lines)")
@@ -90,5 +93,9 @@ def run(
             error = "not implemented"
         except Exception as exc:  # noqa: BLE001 — isolate failures between puzzle parts
             error = f"failed: {type(exc).__name__}: {exc}"
-        results.append(PartResult(number, answer, perf_counter() - start, error))
+            # Skip the runner frame so the trace starts in the solution.
+            trace = "".join(
+                traceback.format_exception(type(exc), exc, exc.__traceback__.tb_next)
+            )
+        results.append(PartResult(number, answer, perf_counter() - start, error, trace))
     return results

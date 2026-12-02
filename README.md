@@ -8,7 +8,7 @@
   <img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
 <!-- progress-badge:start -->
-  <img alt="Progress: 263 of 274 days" src="https://img.shields.io/badge/days%20solved-263%20%2F%20274-blue">
+  <img alt="Progress: 264 of 274 days" src="https://img.shields.io/badge/days%20solved-264%20%2F%20274-blue">
 <!-- progress-badge:end -->
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
@@ -18,17 +18,18 @@
 Progress counts each day with C# files or `solution.py` once, including prepared Python scaffolds. It does not verify puzzle completion.
 
 <!-- progress:start -->
-**263 of 274 days solved (96.0%)**
+**264 of 274 days solved (96.4%)**
 <!-- progress:end -->
 
 <!-- solutions:start -->
 ## 2026
 
-**1 / 12 days solved**
+**2 / 12 days solved**
 
 | Day | Solution | Timing |
 |:---:|:---------|:-------|
-| [01](solutions/2026/day01) | [Python](solutions/2026/day01/solution.py) | P1: 0.134 ms · P2: 0.110 ms |
+| [01](solutions/2026/day01) | [Python](solutions/2026/day01/solution.py) | P1: 0.165 ms · P2: 0.138 ms |
+| [02](solutions/2026/day02) | [Python](solutions/2026/day02/solution.py) | P1: 0.133 ms · P2: 0.033 ms |
 
 Timings are from one local Python run per day with personal input. They exclude file loading and module import. `—` means not measured. Use `./scripts/update-readme.py --timings` to refresh them.
 

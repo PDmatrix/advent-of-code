@@ -102,3 +102,12 @@ def test_dataclass_support(solution):
     )
     module = load_solution(solution)
     assert module.Point(3).x == 3
+
+
+def test_failed_part_includes_solution_traceback(repo, solution):
+    solution.write_text("def part1(lines):\n    return {}['o']\n")
+    result = run(repo, 2026, 1, part=1)[0]
+    assert result.error == "failed: KeyError: 'o'"
+    assert str(solution.resolve()) in result.traceback
+    assert "line 2, in part1" in result.traceback
+    assert "runner.py" not in result.traceback

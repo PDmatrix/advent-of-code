@@ -103,3 +103,4 @@ dist/
 /solutions/**/sample.txt
 .env
 .env.*
+.zed

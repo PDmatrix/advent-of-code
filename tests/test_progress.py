@@ -15,9 +15,7 @@ def progress(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "README", tmp_path / "README.md")
     monkeypatch.setattr(module, "SOLUTIONS", tmp_path / "solutions")
     module.SOLUTIONS.mkdir()
-    (tmp_path / "pyproject.toml").write_text(
-        '[tool.advent]\ndefault-days = 12\n'
-    )
+    (tmp_path / "pyproject.toml").write_text("[tool.advent]\ndefault-days = 12\n")
     return module
 
 
@@ -109,8 +107,7 @@ def test_mixed_language_day_has_both_links(progress):
 
 def test_uses_repository_event_configuration(progress):
     (progress.ROOT / "pyproject.toml").write_text(
-        '[tool.advent]\ndefault-days = 12\n'
-        '[tool.advent.days-per-year]\n2026 = 15\n'
+        "[tool.advent]\ndefault-days = 12\n[tool.advent.days-per-year]\n2026 = 15\n"
     )
     add_solution(progress.SOLUTIONS, 2026, 15, "solution.py")
     assert "1 of 15 days" in progress.render_progress(progress.read_progress())
@@ -156,9 +153,11 @@ def test_timings_use_runner_and_survive_normal_updates(progress, monkeypatch):
 def test_missing_inputs_clear_old_timings_on_refresh(progress, capsys):
     add_solution(progress.SOLUTIONS, 2026, 1, "solution.py")
     previous = progress.replace_section(
-        document(), "solutions", progress.render_solutions(
+        document(),
+        "solutions",
+        progress.render_solutions(
             progress.read_progress(), {(2026, 1): "P1: 1.000 ms · P2: 2.000 ms"}
-        )
+        ),
     )
     generated, _, _ = progress.generate(previous, refresh_timings=True)
     assert "solution.py) | — |" in generated
@@ -170,7 +169,7 @@ def test_failed_solution_does_not_change_readme(progress, monkeypatch, capsys):
     directory = add_solution(progress.SOLUTIONS, 2026, 1, "solution.py")
     (directory / "solution.py").write_text(
         'def part1(lines):\n    raise ValueError("private failure")\n'
-        'def part2(lines):\n    return 42\n'
+        "def part2(lines):\n    return 42\n"
     )
     inputs = progress.ROOT / "inputs" / "2026"
     inputs.mkdir(parents=True)
@@ -202,9 +201,11 @@ def test_non_solution_python_files_are_not_counted(progress):
 def test_timing_does_not_transfer_to_a_new_year(progress):
     add_solution(progress.SOLUTIONS, 2026, 1, "solution.py")
     previous = progress.replace_section(
-        document(), "solutions", progress.render_solutions(
+        document(),
+        "solutions",
+        progress.render_solutions(
             progress.read_progress(), {(2026, 1): "P1: 1.000 ms · P2: 2.000 ms"}
-        )
+        ),
     )
     add_solution(progress.SOLUTIONS, 2027, 1, "solution.py")
     generated, _, _ = progress.generate(previous)
